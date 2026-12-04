@@ -280,16 +280,15 @@ namespace HVPAA
                                 {
                                     tryNewScore = 0f;
                                     break;
-                                }
-                                else if (psycast.pawn.Faction != null)
-                                {
-                                    if (thing is Building && (thing.Faction == null || !psycast.pawn.Faction.HostileTo(thing.Faction)))
+                                } else if (psycast.pawn.Faction != null) {
+                                    if (thing is Building)
                                     {
-                                        tryNewScore = 0f;
-                                        break;
-                                    }
-                                    else if (thing is Plant)
-                                    {
+                                        if (thing.def.useHitPoints && thing.def.building != null && thing.def.building.isTargetable && (thing.Faction == null || !psycast.pawn.Faction.HostileTo(thing.Faction)))
+                                        {
+                                            tryNewScore = 0f;
+                                            break;
+                                        }
+                                    } else if (thing is Plant) {
                                         Zone zone = thing.Map.zoneManager.ZoneAt(thing.Position);
                                         if (zone != null && zone is Zone_Growing && !psycast.pawn.Faction.HostileTo(Faction.OfPlayerSilentFail))
                                         {
@@ -297,9 +296,7 @@ namespace HVPAA
                                             break;
                                         }
                                     }
-                                }
-                                else if (thing is Pawn p && !psycast.pawn.HostileTo(p))
-                                {
+                                } else if (thing is Pawn p && !psycast.pawn.HostileTo(p)) {
                                     tryNewScore = 0f;
                                 }
                             }
@@ -758,9 +755,7 @@ namespace HVPAA
                         if (goNext)
                         {
                             continue;
-                        }
-                        else
-                        {
+                        } else {
                             return spot;
                         }
                     }
@@ -823,7 +818,7 @@ namespace HVPAA
         public override float PawnAllyApplicability(HediffComp_IntPsycasts intPsycasts, Psycast psycast, Pawn p, float niceToEvil, int useCase = 1, bool initialTarget = true)
         {
             float pathCost = 1f;
-            if (!StaticCollectionsClass.floating_animals.Contains(p) && !p.Flying)
+            if (!p.floatingAnimal && !p.Flying)
             {
                 pathCost *= p.pather.nextCell.GetTerrain(p.Map) != null ? p.pather.nextCell.GetTerrain(p.Map).pathCost : 1f;
             }

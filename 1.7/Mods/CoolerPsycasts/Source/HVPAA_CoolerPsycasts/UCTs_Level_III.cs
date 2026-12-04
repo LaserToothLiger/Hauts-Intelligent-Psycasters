@@ -59,7 +59,7 @@ namespace HVPAA_CoolerPsycasts
         }
         public override float ThingApplicability(Psycast psycast, Thing t, float niceToEvil, int useCase = 1)
         {
-            if (t.def.building != null && this.IsValidThing(psycast.pawn, t, niceToEvil, useCase))
+            if (t.def.building != null && t.def.useHitPoints && t.def.building.isTargetable && this.IsValidThing(psycast.pawn, t, niceToEvil, useCase))
             {
                 float allyOrFoe = t.HostileTo(psycast.pawn) ? 1f : (HVPAA_DecisionMakingUtility.IsAlly(false, psycast.pawn, t, niceToEvil) ? -1f : 0f);
                 if (t.def.building.IsTurret && t.def.building.ai_combatDangerous)
@@ -70,9 +70,7 @@ namespace HVPAA_CoolerPsycasts
                         return 0f;
                     }
                     return allyOrFoe * t.MarketValue * HautsMiscUtility.DamageFactorFor(this.damageType, t) / 200f;
-                }
-                else if (this.canTargetHB)
-                {
+                } else if (this.canTargetHB) {
                     return allyOrFoe * t.MarketValue * HautsMiscUtility.DamageFactorFor(this.damageType, t) / 1000f;
                 }
             }

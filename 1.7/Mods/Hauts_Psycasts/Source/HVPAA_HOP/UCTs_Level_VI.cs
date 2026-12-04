@@ -24,7 +24,7 @@ namespace HVPAA_HOP
         {
             if (t.def.building != null && t.HostileTo(psycast.pawn) && (this.psyfocusCostPerVictimSize.Evaluate(t.def.Size.x * t.def.Size.z) <= psycast.pawn.psychicEntropy.CurrentPsyfocus + 0.0005f))
             {
-                if (t.def.building.IsTurret && t.def.building.ai_combatDangerous && t.def.useHitPoints)
+                if (t.def.building.IsTurret && t.def.building.ai_combatDangerous && t.def.useHitPoints && t.def.building.isTargetable)
                 {
                     CompPowerTrader cpt = t.TryGetComp<CompPowerTrader>();
                     if (cpt != null && !cpt.PowerOn)
@@ -82,30 +82,22 @@ namespace HVPAA_HOP
                         if (intPsycasts.Pawn.Faction == Faction.OfInsects)
                         {
                             tryNewScore = Rand.Value * 30f;
-                        }
-                        else
-                        {
+                        } else {
                             foreach (Thing thing in GenRadial.RadialDistinctThingsAround(tryNewPosition, intPsycasts.Pawn.Map, aoe, true))
                             {
-                                if (thing is Building b && b.Faction != null)
+                                if (thing is Building b && b.def.useHitPoints && b.def.building.isTargetable && b.Faction != null)
                                 {
                                     if (intPsycasts.Pawn.Faction.HostileTo(b.Faction))
                                     {
                                         tryNewScore += this.foeBuildingScore;
-                                    }
-                                    else if (niceToEvil > 0 || intPsycasts.Pawn.Faction == b.Faction || intPsycasts.Pawn.Faction.RelationKindWith(b.Faction) == FactionRelationKind.Ally)
-                                    {
+                                    } else if (niceToEvil > 0 || intPsycasts.Pawn.Faction == b.Faction || intPsycasts.Pawn.Faction.RelationKindWith(b.Faction) == FactionRelationKind.Ally) {
                                         tryNewScore -= this.allyBuildingScore;
                                     }
-                                }
-                                else if (thing is Pawn p)
-                                {
+                                } else if (thing is Pawn p) {
                                     if (intPsycasts.allies.Contains(p))
                                     {
                                         tryNewScore -= this.allyPawnScore;
-                                    }
-                                    else if (intPsycasts.foes.Contains(p))
-                                    {
+                                    } else if (intPsycasts.foes.Contains(p)) {
                                         tryNewScore += this.foePawnScore;
                                     }
                                 }

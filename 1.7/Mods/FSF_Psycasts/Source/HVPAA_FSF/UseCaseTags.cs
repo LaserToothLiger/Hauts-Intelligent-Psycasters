@@ -134,26 +134,18 @@ namespace HVPAA_FSF
                     if (niceToEvil > 0f)
                     {
                         return 1f;
-                    }
-                    else if (niceToEvil < 0f)
-                    {
+                    } else if (niceToEvil < 0f) {
                         return 2f;
-                    }
-                    else
-                    {
+                    } else {
                         return 1.7f;
                     }
                 case 3:
                     if (niceToEvil > 0f)
                     {
                         return 1f;
-                    }
-                    else if (niceToEvil < 0f)
-                    {
+                    } else if (niceToEvil < 0f) {
                         return 2f;
-                    }
-                    else
-                    {
+                    } else {
                         return 1.7f;
                     }
                 default:

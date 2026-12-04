@@ -246,9 +246,7 @@ namespace HVPAA_HOP
                                     tryNewScore += 1f;
                                 }
                             }
-                        }
-                        else if (thing is Pawn p && intPsycasts.foes.Contains(p) && !this.OtherEnemyDisqualifiers(psycast, p, 1))
-                        {
+                        } else if (thing is Pawn p && intPsycasts.foes.Contains(p) && !this.OtherEnemyDisqualifiers(psycast, p, 1)) {
                             tryNewScore += 1f;
                         }
                     }

@@ -26,6 +26,10 @@ namespace HVPAA_CoolerPsycasts
                 {
                     if (rh.Props.hediffDefs.Contains(h.def))
                     {
+                        if (h.def.HasModExtension<DontAutoAwakenForThis>())
+                        {
+                            return -10f;
+                        }
                         numConditions += 1f;
                     }
                 }
@@ -47,6 +51,7 @@ namespace HVPAA_CoolerPsycasts
             return 0f;
         }
     }
+    public class DontAutoAwakenForThis : DefModExtension { }
     public class UseCaseTags_Strip : UseCaseTags
     {
         public override bool OtherEnemyDisqualifiers(Psycast psycast, Pawn p, int useCase, bool initialTarget = true)

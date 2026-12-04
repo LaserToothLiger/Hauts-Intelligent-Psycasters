@@ -304,11 +304,11 @@ namespace HVPAA_HOP
     {
         public override bool OtherEnemyDisqualifiers(Psycast psycast, Pawn p, int useCase, bool initialTarget = true)
         {
-            return p.Downed || !p.pather.Moving || p.GetStatValue(StatDefOf.StaggerDurationFactor) <= float.Epsilon || StaticCollectionsClass.floating_animals.Contains(p);
+            return p.Downed || !p.pather.Moving || p.GetStatValue(StatDefOf.StaggerDurationFactor) <= float.Epsilon || p.floatingAnimal;
         }
         public override bool OtherAllyDisqualifiers(Psycast psycast, Pawn p, int useCase, bool initialTarget = true)
         {
-            return p.Downed || !p.pather.Moving || (this.tickPeriodicity / 60f) * p.GetStatValue(StatDefOf.MoveSpeed) >= 2f * this.aoe || p.GetStatValue(StatDefOf.StaggerDurationFactor) <= float.Epsilon || StaticCollectionsClass.floating_animals.Contains(p);
+            return p.Downed || !p.pather.Moving || (this.tickPeriodicity / 60f) * p.GetStatValue(StatDefOf.MoveSpeed) >= 2f * this.aoe || p.GetStatValue(StatDefOf.StaggerDurationFactor) <= float.Epsilon || p.floatingAnimal;
         }
         public override float PawnEnemyApplicability(HediffComp_IntPsycasts intPsycasts, Psycast psycast, Pawn p, float niceToEvil, int useCase = 1, bool initialTarget = true)
         {

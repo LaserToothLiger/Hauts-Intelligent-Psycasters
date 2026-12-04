@@ -36,9 +36,7 @@ namespace HVPAA_HOP
                             if (b.TryGetComp<RimWorld.CompShield>() != null || b.TryGetComp<VEF.Apparels.CompShield>() != null || b.TryGetComp<CompProjectileInterceptor>() != null)
                             {
                                 hasEMPableComps = true;
-                            }
-                            else
-                            {
+                            } else {
                                 CompStunnable cs = b.TryGetComp<CompStunnable>();
                                 if (cs != null && cs.CanBeStunnedByDamage(DamageDefOf.EMP))
                                 {
@@ -50,21 +48,15 @@ namespace HVPAA_HOP
                                 if (intPsycasts.Pawn.HostileTo(b))
                                 {
                                     tryNewScore += b.MarketValue / 1000f;
-                                }
-                                else if (niceToEvil > 0 || intPsycasts.Pawn.Faction == null || b.Faction == null || intPsycasts.Pawn.Faction == b.Faction || intPsycasts.Pawn.Faction.RelationKindWith(b.Faction) == FactionRelationKind.Ally)
-                                {
+                                } else if (niceToEvil > 0 || intPsycasts.Pawn.Faction == null || b.Faction == null || intPsycasts.Pawn.Faction == b.Faction || intPsycasts.Pawn.Faction.RelationKindWith(b.Faction) == FactionRelationKind.Ally) {
                                     tryNewScore -= b.MarketValue * 1.5f / 1000f;
                                 }
                             }
-                        }
-                        else if (thing is Pawn p && !p.health.hediffSet.HasHediff(this.avoidTargetsWithHediff) && ((p.AmbientTemperature - (p.GetStatValue(StatDefOf.ComfyTemperatureMax) + this.maxComfyTempMod)) > 0f || ((p.GetStatValue(StatDefOf.ComfyTemperatureMin) + this.minComfyTempMod) - p.AmbientTemperature) > 0f || HautsMiscUtility.ReactsToEMP(p)))
-                        {
+                        } else if (thing is Pawn p && !p.health.hediffSet.HasHediff(this.avoidTargetsWithHediff) && ((p.AmbientTemperature - (p.GetStatValue(StatDefOf.ComfyTemperatureMax) + this.maxComfyTempMod)) > 0f || ((p.GetStatValue(StatDefOf.ComfyTemperatureMin) + this.minComfyTempMod) - p.AmbientTemperature) > 0f || HautsMiscUtility.ReactsToEMP(p))) {
                             if (intPsycasts.allies.Contains(p))
                             {
                                 tryNewScore -= p.MarketValue / 1000f;
-                            }
-                            else if (intPsycasts.foes.Contains(p))
-                            {
+                            } else if (intPsycasts.foes.Contains(p)) {
                                 tryNewScore += p.MarketValue / 1000f;
                             }
                         }
@@ -113,7 +105,7 @@ namespace HVPAA_HOP
         }
         public override float ThingApplicability(Psycast psycast, Thing t, float niceToEvil, int useCase = 1)
         {
-            if (t.def.building != null && this.IsValidThing(psycast.pawn, t, niceToEvil, useCase))
+            if (t.def.building != null && t.def.useHitPoints && t.def.building.isTargetable && this.IsValidThing(psycast.pawn, t, niceToEvil, useCase))
             {
                 float allyOrFoe = t.HostileTo(psycast.pawn) ? 1f : (HVPAA_DecisionMakingUtility.IsAlly(false, psycast.pawn, t, niceToEvil) ? -1f : 0f);
                 if (t.def.building.IsTurret && t.def.building.ai_combatDangerous)
@@ -124,9 +116,7 @@ namespace HVPAA_HOP
                         return 0f;
                     }
                     return allyOrFoe * t.MarketValue * HautsMiscUtility.DamageFactorFor(this.damageType, t) / 200f;
-                }
-                else if (this.canTargetHB)
-                {
+                } else if (this.canTargetHB) {
                     return allyOrFoe * t.MarketValue * HautsMiscUtility.DamageFactorFor(this.damageType, t) / 1000f;
                 }
             }
@@ -539,7 +529,7 @@ namespace HVPAA_HOP
         }
         public override float ThingApplicability(Psycast psycast, Thing t, float niceToEvil, int useCase = 1)
         {
-            if (t.def.building != null && t.HostileTo(psycast.pawn))
+            if (t.def.building != null && t.def.useHitPoints && t.def.building.isTargetable && t.HostileTo(psycast.pawn))
             {
                 if (t.def.building.IsTurret && t.def.building.ai_combatDangerous)
                 {
@@ -549,13 +539,9 @@ namespace HVPAA_HOP
                         return 0f;
                     }
                     return t.MarketValue * HautsMiscUtility.DamageFactorFor(this.damageType, t) / 4f;
-                }
-                else if (t.def.building.isTrap && t.def.building.ai_chillDestination)
-                {
+                } else if (t.def.building.isTrap && t.def.building.ai_chillDestination) {
                     return t.MarketValue * HautsMiscUtility.DamageFactorFor(this.damageType, t) / 2f;
-                }
-                else if (this.canTargetHB)
-                {
+                } else if (this.canTargetHB) {
                     return t.MarketValue * HautsMiscUtility.DamageFactorFor(this.damageType, t) / 250f;
                 }
             }

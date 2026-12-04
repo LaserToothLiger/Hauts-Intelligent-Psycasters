@@ -30,15 +30,11 @@ namespace HVPAA_Sleepy
                             {
                                 tryNewScore += plant.GetStatValue(StatDefOf.Flammability) * HautsMiscUtility.DamageFactorFor(DamageDefOf.Flame, plant) * plant.MarketValue / 500f;
                             }
-                        }
-                        else if (thing is Building b && b.Faction != null)
-                        {
+                        } else if (thing is Building b && b.def.useHitPoints && b.Faction != null && b.def.building != null && b.def.building.isTargetable) {
                             if (intPsycasts.Pawn.Faction.HostileTo(b.Faction))
                             {
                                 tryNewScore += HVPAA_DecisionMakingUtility.LightningBuildingScore(b);
-                            }
-                            else if (niceToEvil > 0 || intPsycasts.Pawn.Faction == b.Faction || intPsycasts.Pawn.Faction.RelationKindWith(b.Faction) == FactionRelationKind.Ally)
-                            {
+                            } else if (niceToEvil > 0 || intPsycasts.Pawn.Faction == b.Faction || intPsycasts.Pawn.Faction.RelationKindWith(b.Faction) == FactionRelationKind.Ally) {
                                 tryNewScore -= HVPAA_DecisionMakingUtility.LightningBuildingScore(b);
                             }
                         }

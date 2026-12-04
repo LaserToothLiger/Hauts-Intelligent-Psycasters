@@ -28,7 +28,7 @@ namespace HVPAA_CombatPsycasts
         }
         public override float ThingApplicability(Psycast psycast, Thing t, float niceToEvil, int useCase = 1)
         {
-            if (t.def.building != null && t.HostileTo(psycast.pawn))
+            if (t.def.building != null && t.def.useHitPoints && t.def.building.isTargetable && t.HostileTo(psycast.pawn))
             {
                 if (t.def.building.IsTurret && t.def.building.ai_combatDangerous)
                 {
@@ -38,13 +38,9 @@ namespace HVPAA_CombatPsycasts
                         return 0f;
                     }
                     return 1f;
-                }
-                else if (t.def.building.isTrap && t.def.building.ai_chillDestination)
-                {
+                } else if (t.def.building.isTrap && t.def.building.ai_chillDestination) {
                     return 0.25f;
-                }
-                else if (this.canTargetHB)
-                {
+                } else if (this.canTargetHB) {
                     return t.MarketValue / 2500f;
                 }
             }
@@ -110,25 +106,19 @@ namespace HVPAA_CombatPsycasts
                     tryNewScore = 0f;
                     foreach (Thing thing in GenRadial.RadialDistinctThingsAround(tryNewPosition, intPsycasts.Pawn.Map, this.aoe, true))
                     {
-                        if (thing is Building b && b.Faction != null)
+                        if (thing is Building b && b.def.useHitPoints && b.def.building.isTargetable && b.Faction != null)
                         {
                             if (intPsycasts.Pawn.Faction.HostileTo(b.Faction))
                             {
                                 tryNewScore += this.ThingApplicability(psycast, b, niceToEvil, 1);
-                            }
-                            else if (niceToEvil > 0 || intPsycasts.Pawn.Faction.RelationKindWith(b.Faction) == FactionRelationKind.Ally)
-                            {
+                            } else if (niceToEvil > 0 || intPsycasts.Pawn.Faction.RelationKindWith(b.Faction) == FactionRelationKind.Ally) {
                                 tryNewScore -= this.ThingApplicability(psycast, b, niceToEvil, 1);
                             }
-                        }
-                        else if (thing is Pawn p)
-                        {
+                        } else if (thing is Pawn p) {
                             if (intPsycasts.allies.Contains(p) && !this.OtherAllyDisqualifiers(psycast, p, 1))
                             {
                                 tryNewScore -= this.PawnEnemyApplicability(intPsycasts, psycast, p, niceToEvil, 1);
-                            }
-                            else if (intPsycasts.foes.Contains(p) && !this.OtherEnemyDisqualifiers(psycast, p, 1))
-                            {
+                            } else if (intPsycasts.foes.Contains(p) && !this.OtherEnemyDisqualifiers(psycast, p, 1)) {
                                 tryNewScore += this.PawnEnemyApplicability(intPsycasts, psycast, p, niceToEvil, 1);
                             }
                         }

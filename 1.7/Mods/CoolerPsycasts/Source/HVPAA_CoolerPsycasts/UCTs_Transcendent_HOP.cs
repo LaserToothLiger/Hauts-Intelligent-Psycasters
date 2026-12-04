@@ -297,26 +297,18 @@ namespace HVPAA_CoolerPsycasts
                             {
                                 tryNewScore += this.TornadoThingScore(plant);
                             }
-                        }
-                        else if (thing is Building b && b.Faction != null)
-                        {
+                        } else if (thing is Building b && b.def.useHitPoints && b.Faction != null && b.def.building != null && b.def.building.isTargetable) {
                             if (f != b.Faction && f.HostileTo(b.Faction))
                             {
                                 tryNewScore += this.TornadoThingScore(b);
-                            }
-                            else if (niceToEvil > 0 || f == b.Faction || f.RelationKindWith(b.Faction) == FactionRelationKind.Ally)
-                            {
+                            } else if (niceToEvil > 0 || f == b.Faction || f.RelationKindWith(b.Faction) == FactionRelationKind.Ally) {
                                 tryNewScore -= this.TornadoThingScore(b);
                             }
-                        }
-                        else if (thing is Pawn p)
-                        {
+                        } else if (thing is Pawn p) {
                             if (intPsycasts.allies.Contains(p) && !this.OtherAllyDisqualifiers(psycast, p, 1))
                             {
                                 tryNewScore -= this.TornadoThingScore(p) * 1.5f;
-                            }
-                            else if (intPsycasts.foes.Contains(p) && !this.OtherEnemyDisqualifiers(psycast, p, 1))
-                            {
+                            } else if (intPsycasts.foes.Contains(p) && !this.OtherEnemyDisqualifiers(psycast, p, 1)) {
                                 tryNewScore += this.TornadoThingScore(p);
                             }
                         }
@@ -352,13 +344,9 @@ namespace HVPAA_CoolerPsycasts
                 {
                     scoreMulti = 2f;
                 }
-            }
-            else if (t is Pawn p)
-            {
+            } else if (t is Pawn p) {
                 scoreMulti *= p.GetStatValue(StatDefOf.IncomingDamageFactor);
-            }
-            else if (t is Plant)
-            {
+            } else if (t is Plant) {
                 scoreMulti /= 2.5f;
             }
             return scoreMulti * HautsMiscUtility.DamageFactorFor(this.damageDef, t) * t.MarketValue / 200f;
