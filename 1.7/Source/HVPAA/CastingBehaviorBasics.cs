@@ -81,9 +81,7 @@ namespace HVPAA
                 if (this.timer > 0)
                 {
                     this.timer -= delta;
-                }
-                else if (this.CanPsycast())
-                {
+                } else if (this.CanPsycast()) {
                     //set the situation case here: 1 = in combat, 2 = out of combat, 3 = fleeing, 4 = other mental state, 5 = fleeing with cargo
                     int situationCase = this.GetSituation();
                     //Log.Error(this.Pawn.Name.ToStringShort + "can cast, situation " + situationCase);
@@ -106,20 +104,8 @@ namespace HVPAA
                     bool immediatelyPsycastAgain = false;
                     if (this.highestPriorityPsycasts.Count > 0)
                     {
-                        for (int i = this.allies.Count - 1; i >= 0; i--)
-                        {
-                            if (this.allies[i] == null || !this.allies[i].Spawned)
-                            {
-                                this.allies.RemoveAt(i);
-                            }
-                        }
-                        for (int i = this.foes.Count - 1; i >= 0; i--)
-                        {
-                            if (this.foes[i] == null || !this.foes[i].Spawned)
-                            {
-                                this.foes.RemoveAt(i);
-                            }
-                        }
+                        this.allies.RemoveWhere((Pawn getChecked)=>getChecked == null || !getChecked.Spawned);
+                        this.foes.RemoveWhere((Pawn getChecked) => getChecked == null || !getChecked.Spawned);
                         List<Psycast> metas = this.MetaCasts();
                         bool metaWasCast = false;
                         if (!metas.NullOrEmpty())
@@ -144,9 +130,7 @@ namespace HVPAA
                                             this.Pawn.jobs.StartJob(psyToCast.ability.GetJob(psyToCast.lti, psyToCast.ltiDest != null ? psyToCast.ltiDest : null), JobCondition.InterruptForced);
                                             this.PostCast(psyToCast, situationCase);
                                             metaWasCast = true;
-                                        }
-                                        else if (psyToCast.gti.IsValid)
-                                        {
+                                        } else if (psyToCast.gti.IsValid) {
                                             Job job = JobMaker.MakeJob(psyToCast.ability.def.jobDef ?? JobDefOf.CastAbilityOnWorldTile);
                                             job.verbToUse = psyToCast.ability.verb;
                                             job.globalTarget = psyToCast.gti;
@@ -180,9 +164,7 @@ namespace HVPAA
                                         if (psyToCast == null)
                                         {
                                             psyToCast = potPsy;
-                                        }
-                                        else if (psyToCast.score < potPsy.score || (psyToCast.score == potPsy.score && Rand.Chance(0.5f)))
-                                        {
+                                        } else if (psyToCast.score < potPsy.score || (psyToCast.score == potPsy.score && Rand.Chance(0.5f))) {
                                             psyToCast = potPsy;
                                         }
                                     }
@@ -199,9 +181,7 @@ namespace HVPAA
                                     {
                                         this.Pawn.jobs.StartJob(psyToCast.ability.GetJob(psyToCast.lti, psyToCast.ltiDest != null ? psyToCast.ltiDest : null), JobCondition.InterruptForced);
                                         this.PostCast(psyToCast, situationCase);
-                                    }
-                                    else if (psyToCast.gti.IsValid)
-                                    {
+                                    } else if (psyToCast.gti.IsValid) {
                                         Job job = JobMaker.MakeJob(psyToCast.ability.def.jobDef ?? JobDefOf.CastAbilityOnWorldTile);
                                         job.verbToUse = psyToCast.ability.verb;
                                         job.globalTarget = psyToCast.gti;
@@ -219,9 +199,7 @@ namespace HVPAA
                     if (immediatelyPsycastAgain)
                     {
                         this.timer = 10;
-                    }
-                    else
-                    {
+                    } else {
                         this.timer = (int)HVPAA_Mod.settings.psycastAttemptInterval;
                         if (situationCase == 1)
                         {
@@ -267,9 +245,7 @@ namespace HVPAA
                     {
                         label = uct.letterLabelF.Translate();
                         message = uct.letterTextF.Translate();
-                    }
-                    else
-                    {
+                    } else {
                         label = uct.letterLabel.Translate();
                         message = uct.letterText.Translate();
                     }
@@ -532,9 +508,7 @@ namespace HVPAA
                                     continue;
                                 }
                             }
-                        }
-                        else
-                        {
+                        } else {
                             HVPAA_Mod.settings.hostileUsabilities.Add(a.def.defName, true);
                         }
                         if (HVPAA_Mod.settings.nonhostileUsabilities.ContainsKey(a.def.defName))
@@ -547,9 +521,7 @@ namespace HVPAA
                                     continue;
                                 }
                             }
-                        }
-                        else
-                        {
+                        } else {
                             HVPAA_Mod.settings.nonhostileUsabilities.Add(a.def.defName, true);
                         }
                         if (uct.disabledAtPercentEntropy > 0f && psycast.pawn.psychicEntropy.EntropyRelativeValue >= uct.disabledAtPercentEntropy)
@@ -640,9 +612,7 @@ namespace HVPAA
                 if (uct.mfds.Contains(DefDatabase<MeditationFocusDef>.GetNamed("Flame")) && !this.fireUser)
                 {
                     return;
-                }
-                else if (this.mfds != null)
-                {
+                } else if (this.mfds != null) {
                     //otherwise, certain psycasts appeal more to psycasters with certain meditation focus types. Pyromaniacs LOVE shooting fire and Morbids desire the disturbing and gory
                     foreach (MeditationFocusDef mfd in uct.mfds)
                     {
@@ -662,9 +632,7 @@ namespace HVPAA
                 if (priorityPsycasts.Count <= HVPAA_Mod.settings.maxChoicesPerAttempt)
                 {
                     priorityPsycasts.Add(new PotentialPsycast(a, priority, useCase, uct.immediatelyPsycastAgain));
-                }
-                else
-                {
+                } else {
                     PotentialPsycast lowestPriority = priorityPsycasts.First();
                     foreach (PotentialPsycast potentialPsycast in priorityPsycasts)
                     {
@@ -746,8 +714,8 @@ namespace HVPAA
         public bool scarHealer;
         public float percentEntropyLimit = 1f;
         public List<MeditationFocusDef> mfds = new List<MeditationFocusDef>();
-        public List<Pawn> allies = new List<Pawn>();
-        public List<Pawn> foes = new List<Pawn>();
+        public HashSet<Pawn> allies = new HashSet<Pawn>();
+        public HashSet<Pawn> foes = new HashSet<Pawn>();
         public List<PotentialPsycast> highestPriorityPsycasts;
     }
     /*PotentialPsycasts are, as the name indicates, psycasts in consideration for being cast.

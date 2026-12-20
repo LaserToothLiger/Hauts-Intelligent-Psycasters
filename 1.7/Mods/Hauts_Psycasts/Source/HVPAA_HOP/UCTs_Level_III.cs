@@ -220,7 +220,7 @@ namespace HVPAA_HOP
             int choices = Math.Min(3, intPsycasts.allies.Count);
             bool fleeing = intPsycasts.GetSituation() == 3;
             bool consideredSelf = false;
-            List<Pawn> allies = intPsycasts.allies;
+            HashSet<Pawn> allies = intPsycasts.allies;
             while (choices > 0)
             {
                 choices--;

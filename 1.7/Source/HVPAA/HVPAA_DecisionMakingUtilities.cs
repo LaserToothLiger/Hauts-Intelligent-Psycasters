@@ -23,7 +23,7 @@ namespace HVPAA
             }
             return false;
         }
-        public static void SetAlliesAndAdversaries(Pawn caster, List<Pawn> animalFriends, List<Pawn> allies, List<Pawn> alliesForNice, List<Pawn> foes, float niceToAnimals, float niceToEvil)
+        public static void SetAlliesAndAdversaries(Pawn caster, HashSet<Pawn> animalFriends, HashSet<Pawn> allies, HashSet<Pawn> alliesForNice, HashSet<Pawn> foes, float niceToAnimals, float niceToEvil)
         {
             foreach (Pawn p in (List<Pawn>)caster.Map.mapPawns.AllPawnsSpawned)
             {

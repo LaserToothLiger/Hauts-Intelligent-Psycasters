@@ -39,14 +39,14 @@ namespace HVPAA
     {
         public MapAlliesAndAdversaries()
         {
-            this.allies = new List<Pawn>();
-            this.alliesIfNice = new List<Pawn>();
-            this.alliesIfAnimalFriend = new List<Pawn>();
-            this.foes = new List<Pawn>();
+            this.allies = new HashSet<Pawn>();
+            this.alliesIfNice = new HashSet<Pawn>();
+            this.alliesIfAnimalFriend = new HashSet<Pawn>();
+            this.foes = new HashSet<Pawn>();
         }
-        public List<Pawn> allies = new List<Pawn>();
-        public List<Pawn> alliesIfNice = new List<Pawn>();
-        public List<Pawn> alliesIfAnimalFriend = new List<Pawn>();
-        public List<Pawn> foes = new List<Pawn>();
+        public HashSet<Pawn> allies = new HashSet<Pawn>();
+        public HashSet<Pawn> alliesIfNice = new HashSet<Pawn>();
+        public HashSet<Pawn> alliesIfAnimalFriend = new HashSet<Pawn>();
+        public HashSet<Pawn> foes = new HashSet<Pawn>();
     }
 }
